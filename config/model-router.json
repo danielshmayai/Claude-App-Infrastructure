@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "description": "Model selection rules — route tasks to the right Claude model for cost/quality balance",
+  "models": {
+    "fast": {
+      "id": "claude-haiku-4-5-20251001",
+      "env_key": "CLAUDE_MODEL_FAST",
+      "use_for": ["intent_classification", "routing", "simple_qa", "yes_no_decisions"],
+      "max_tokens": 1024,
+      "cost_tier": "$"
+    },
+    "primary": {
+      "id": "claude-sonnet-4-20250514",
+      "env_key": "CLAUDE_MODEL_PRIMARY",
+      "use_for": ["code_generation", "document_analysis", "summarization", "tool_use", "general"],
+      "max_tokens": 4096,
+      "cost_tier": "$$"
+    },
+    "advanced": {
+      "id": "claude-opus-4-6",
+      "env_key": "CLAUDE_MODEL_ADVANCED",
+      "use_for": ["complex_reasoning", "multi_step_analysis", "creative_content", "ambiguous_tasks"],
+      "max_tokens": 4096,
+      "cost_tier": "$$$"
+    }
+  },
+  "routing_rules": [
+    {
+      "condition": "message_length < 50 AND no_tools_needed",
+      "model": "fast",
+      "reason": "Short simple queries don't need heavy models"
+    },
+    {
+      "condition": "intent IN (classify, route, validate)",
+      "model": "fast",
+      "reason": "Classification tasks are efficient on Haiku"
+    },
+    {
+      "condition": "tools_required AND tool_count <= 2",
+      "model": "primary",
+      "reason": "Standard tool use is Sonnet's sweet spot"
+    },
+    {
+      "condition": "tools_required AND tool_count > 2",
+      "model": "advanced",
+      "reason": "Multi-tool orchestration benefits from Opus reasoning"
+    },
+    {
+      "condition": "intent IN (analyze, reason, compare, debate)",
+      "model": "advanced",
+      "reason": "Complex reasoning tasks need Opus"
+    },
+    {
+      "condition": "file_attached AND file_type IN (pdf, docx)",
+      "model": "primary",
+      "reason": "Document processing is efficient on Sonnet"
+    }
+  ],
+  "fallback_chain": ["advanced", "primary", "fast"],
+  "cost_optimization": {
+    "cache_classification_results": true,
+    "classification_cache_ttl_seconds": 300,
+    "downgrade_on_429": true,
+    "max_daily_opus_calls": 1000
+  }
+}

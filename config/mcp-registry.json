@@ -1,0 +1,71 @@
+{
+  "version": "1.0",
+  "description": "MCP Server Registry — defines all available tool servers and when to attach them",
+  "servers": [
+    {
+      "name": "octane-mcp",
+      "url": "${MCP_OCTANE_URL}",
+      "type": "url",
+      "auth": "none",
+      "tools": [
+        "get_defect",
+        "get_feature",
+        "get_story",
+        "create_comment",
+        "fetch_My_Work_Items"
+      ],
+      "attach_when": ["defect", "feature", "story", "work-item", "octane", "ALM", "bug", "QA"],
+      "defaults": {
+        "sharedSpaceId": "${MCP_OCTANE_SHARED_SPACE_ID}",
+        "workSpaceId": "${MCP_OCTANE_WORKSPACE_ID}"
+      },
+      "retry": {
+        "max_attempts": 3,
+        "backoff_ms": [1000, 2000, 4000]
+      },
+      "notes": "workSpaceId MUST be 1003. Using 1002 causes workspace accessibility errors."
+    },
+    {
+      "name": "google-calendar",
+      "url": "${MCP_GOOGLE_CALENDAR_URL}",
+      "type": "url",
+      "auth": "oauth2",
+      "tools": [
+        "list_events",
+        "create_event",
+        "update_event",
+        "delete_event",
+        "search_events"
+      ],
+      "attach_when": ["calendar", "meeting", "schedule", "event", "availability", "appointment"],
+      "retry": {
+        "max_attempts": 2,
+        "backoff_ms": [1000, 3000]
+      }
+    },
+    {
+      "name": "gmail",
+      "url": "${MCP_GMAIL_URL}",
+      "type": "url",
+      "auth": "oauth2",
+      "tools": [
+        "search_messages",
+        "read_message",
+        "read_thread",
+        "create_draft",
+        "list_labels"
+      ],
+      "attach_when": ["email", "mail", "inbox", "message", "draft", "gmail", "send"],
+      "retry": {
+        "max_attempts": 2,
+        "backoff_ms": [1000, 3000]
+      }
+    }
+  ],
+  "global_settings": {
+    "max_servers_per_request": 3,
+    "connection_timeout_ms": 10000,
+    "tool_execution_timeout_ms": 30000,
+    "health_check_interval_ms": 60000
+  }
+}

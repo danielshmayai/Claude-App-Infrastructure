@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-03-28T00:00:00Z",
+  "description": "Auto-generated skill index. Regenerate with: ./scripts/discover-skills.sh",
+  "skills": [
+    {
+      "name": "octane",
+      "path": "skills/octane/SKILL.md",
+      "description": "ALM Octane integration for defect tracking, feature management, and work items via MCP",
+      "triggers": ["defect", "feature", "story", "work item", "octane", "ALM", "QA"],
+      "dependencies": ["mcp-orchestrator"],
+      "mcp_servers": ["octane-mcp"]
+    },
+    {
+      "name": "claude-api",
+      "path": "skills/claude-api/SKILL.md",
+      "description": "Patterns for calling the Anthropic Claude API — streaming, tool use, structured output",
+      "triggers": ["api call", "claude api", "messages endpoint", "streaming", "tool use"],
+      "dependencies": [],
+      "mcp_servers": []
+    },
+    {
+      "name": "mcp-orchestrator",
+      "path": "skills/mcp-orchestrator/SKILL.md",
+      "description": "Multi-server MCP coordination — intent classification, server selection, failure isolation",
+      "triggers": ["mcp", "tool routing", "orchestration", "multi-tool", "server selection"],
+      "dependencies": ["claude-api"],
+      "mcp_servers": ["*"]
+    },
+    {
+      "name": "file-processor",
+      "path": "skills/file-processor/SKILL.md",
+      "description": "File upload handling and document-to-Claude-API pipeline",
+      "triggers": ["upload", "file", "document", "pdf", "image", "attachment"],
+      "dependencies": ["claude-api"],
+      "mcp_servers": []
+    },
+    {
+      "name": "auth",
+      "path": "skills/auth/SKILL.md",
+      "description": "OAuth 2.1 PKCE, JWT sessions, API key management, token refresh",
+      "triggers": ["login", "auth", "oauth", "token", "session", "security"],
+      "dependencies": [],
+      "mcp_servers": []
+    }
+  ]
+}
