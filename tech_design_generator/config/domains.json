@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "description": "Domain definitions for the HITL knowledge base. Add new domains here — no code changes needed.",
+  "domains": [
+    {
+      "id": "authentication",
+      "display_name": "Authentication & SSO",
+      "keywords": ["auth", "authentication", "sso", "oauth", "login", "logout", "session", "jwt", "token", "saml", "identity", "credential", "sign in", "signin"],
+      "copilot_prompt_template": "I am building a new feature for the SDP platform.\n\nDeveloper notes excerpt:\n\"{notes_excerpt}\"\n\nPlease analyze the local SDP repository and answer the following about the Authentication / SSO system:\n1. What authentication mechanism does SDP use? (SSO, OAuth 2.0, SAML, JWT?)\n2. What token/header must be sent with every authenticated API request?\n3. Which endpoints or middleware handle token validation?\n4. What is the token lifetime and refresh strategy?\n5. Are there role-based or permission-based access controls? How are they enforced?\n6. Provide a code snippet or config snippet showing how a new service integrates with SDP auth.",
+      "evaluation_criteria": "Must include: token format (JWT/opaque), required request headers, auth endpoint URLs or middleware name, token lifetime, refresh strategy, and at least one concrete code or config example."
+    },
+    {
+      "id": "licenses",
+      "display_name": "License Management",
+      "keywords": ["licens", "license", "entitlement", "subscription", "quota", "seat", "tier", "plan", "feature flag", "licensed"],
+      "copilot_prompt_template": "I am building a new feature for the SDP platform.\n\nDeveloper notes excerpt:\n\"{notes_excerpt}\"\n\nPlease analyze the local SDP repository and answer the following about the License Management system:\n1. How does SDP check whether a user or tenant has a valid license for a feature?\n2. What is the License service API? (endpoint, method, request/response shape)\n3. Where in the request lifecycle is the license check performed?\n4. What HTTP status or error code is returned when a feature is not licensed?\n5. Are licenses per-user, per-tenant, or per-feature? How is this stored?\n6. Provide a code snippet showing how an existing feature performs a license check.",
+      "evaluation_criteria": "Must include: license check API endpoint and HTTP method, request/response shape, where in the lifecycle the check occurs, error code for unlicensed access, and a concrete code example."
+    },
+    {
+      "id": "attachments",
+      "display_name": "File Attachments & Storage",
+      "keywords": ["attach", "attachment", "upload", "file upload", "file", "storage", "blob", "document", "binary", "media", "image", "pdf", "download"],
+      "copilot_prompt_template": "I am building a new feature for the SDP platform.\n\nDeveloper notes excerpt:\n\"{notes_excerpt}\"\n\nPlease analyze the local SDP repository and answer the following about the Attachments / File Storage system:\n1. What is the SDP Attachments service API? (base URL, endpoints for upload/download/delete)\n2. What is the maximum allowed file size?\n3. What file types/MIME types are permitted?\n4. How is file metadata (name, size, type, owner) stored and queried?\n5. What authentication/authorization is needed to access attachments?\n6. Provide a code snippet showing how an existing feature uploads or retrieves a file.",
+      "evaluation_criteria": "Must include: Attachments service API base URL and key endpoints, max file size, allowed MIME types, metadata schema, auth requirements, and a concrete code example."
+    },
+    {
+      "id": "api_access",
+      "display_name": "API Gateway & Access Control",
+      "keywords": ["api", "api access", "endpoint", "rest", "graphql", "gateway", "rate limit", "throttle", "versioning", "api key", "swagger", "openapi", "cors"],
+      "copilot_prompt_template": "I am building a new feature for the SDP platform.\n\nDeveloper notes excerpt:\n\"{notes_excerpt}\"\n\nPlease analyze the local SDP repository and answer the following about the API Gateway and access control:\n1. What is the SDP API Gateway base URL and how are routes structured?\n2. How are APIs versioned? (URL path /v1/, header, query param?)\n3. What required headers must every API request include? (auth, tenant, correlation ID, etc.)\n4. What are the rate limits? (requests/minute per user/tenant/IP?)\n5. How are new API routes registered with the gateway?\n6. Provide a config or code snippet showing how an existing service registers its routes.",
+      "evaluation_criteria": "Must include: gateway base URL, versioning scheme, all required request headers, rate limit values, route registration process, and a concrete config or code example."
+    }
+  ]
+}
